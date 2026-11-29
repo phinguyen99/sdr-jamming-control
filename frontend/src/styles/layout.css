@@ -1,0 +1,96 @@
+/* ── Dinh trang: header + dai trang thai phat xa ── */
+.sticky-top { position: sticky; top: 0; z-index: 30; }
+
+.hdr {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  min-height: var(--header-h); padding: 6px 16px;
+  background: var(--bg-panel); border-bottom: 1px solid var(--header-border); box-shadow: var(--header-shadow);
+}
+.clock { line-height: 1.15; min-width: 84px; }
+.clock-time { font-family: var(--font-mono); font-size: 16px; font-weight: 600; letter-spacing: .5px; }
+.clock-date { font-size: 11px; color: var(--text-3); }
+.hdr-title {
+  display: flex; align-items: center; gap: 10px; flex: 1 1 auto; justify-content: center; text-align: center;
+  font-size: 14px; font-weight: 800; letter-spacing: .6px; color: var(--accent); min-width: 0;
+}
+.hdr-title-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; min-width: 0; }
+.hdr-title-text small { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: var(--accent); }
+.hdr-title-text span { color: var(--text-1); }
+@media (min-width: 1501px) { .hdr-title-text { align-items: center; } }
+.hdr-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-left: auto; justify-content: flex-end; }
+.hdr-links { display: flex; gap: 6px; }
+.hdr-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 8px;
+  border: 1px solid var(--border-md); background: var(--bg-input); font-size: 12.5px; min-height: 32px; cursor: pointer;
+}
+.hdr-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
+.hdr-icon { padding: 5px 8px; }
+.btn-emergency {
+  background: var(--accent-red); border-color: var(--accent-red); color: #fff; font-weight: 800; letter-spacing: .5px;
+  min-height: 34px; padding: 5px 14px;
+}
+.btn-emergency:hover:not(:disabled) { background: var(--accent-red); filter: brightness(1.1); border-color: var(--accent-red); }
+
+/* Tai khoan */
+.acct { position: relative; }
+.acct-btn { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px 3px 4px; border-radius: 999px; border: 1px solid var(--border-md); background: var(--bg-input); min-height: 32px; }
+.acct-btn:hover { border-color: var(--accent); }
+.acct-avatar { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--text-inverse); font-weight: 700; font-size: 12px; }
+.acct-name { font-size: 12.5px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 210px; background: var(--bg-elevated); border: 1px solid var(--border-md); border-radius: 10px; box-shadow: var(--shadow-md); padding: 6px; z-index: 40; }
+.acct-who { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 8px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+.acct-item { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 0; background: none; border-radius: 6px; text-align: left; }
+.acct-item:hover { background: var(--bg-hover); }
+
+/* Dai trang thai phat xa */
+.txbar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--border); }
+.txbar-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.txbar-text strong { font-size: 13.5px; letter-spacing: .3px; }
+.txbar-text span { font-size: 12px; opacity: .9; }
+.txbar-safe { background: color-mix(in srgb, var(--accent-green) 14%, var(--bg-panel)); color: var(--accent-green); border-bottom-color: color-mix(in srgb, var(--accent-green) 45%, var(--border)); }
+.txbar-partial { background: color-mix(in srgb, var(--accent-amber) 14%, var(--bg-panel)); color: var(--accent-amber); border-bottom-color: color-mix(in srgb, var(--accent-amber) 45%, var(--border)); }
+.txbar-unknown { background: var(--bg-input); color: var(--text-2); }
+.txbar-tx { background: var(--accent-red); color: #fff; border-bottom-color: var(--accent-red); animation: txblink 1.4s ease-in-out infinite; }
+.txbar-tx svg { flex: none; }
+@keyframes txblink { 50% { background: color-mix(in srgb, var(--accent-red) 72%, var(--bg-panel)); } }
+.txbar svg { flex: none; }
+
+.banner { margin: 10px 16px 0; padding: 9px 14px; border-radius: 10px; border: 1px solid; }
+.banner-bad { background: color-mix(in srgb, var(--accent-red) 12%, var(--bg-panel)); border-color: var(--accent-red); }
+
+/* ── Khung than: nav trai (kieu Settings cua tracker) + noi dung ── */
+.shell { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding: 14px 16px 48px; max-width: 1500px; margin: 0 auto; }
+.side { display: flex; flex-direction: column; gap: 4px; position: sticky; top: calc(var(--header-h) + 64px); align-self: start; }
+.side-btn { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; border: 1px solid transparent; background: none; text-align: left; color: var(--text-2); }
+.side-btn:hover { background: var(--bg-hover); }
+.side-active { background: var(--accent-soft-bg); color: var(--accent); border-color: var(--border-soft-md); font-weight: 700; }
+.content { min-width: 0; }
+
+/* ── Man hinh vua/nho: nav thanh tab ngang, header gon ── */
+@media (max-width: 1600px) { .acct-name { display: none; } .acct-btn { padding: 3px; } }
+@media (max-width: 1500px) {
+  /* Tieu de dai: 2 hang - dong ho + tieu de tren, cac nut/chip duoi */
+  .hdr-title { flex: 1 1 360px; justify-content: flex-start; text-align: left; }
+  .hdr-right { margin-left: 0; width: 100%; justify-content: flex-start; }
+  .acct { margin-left: auto; }
+  .side { position: static; }
+}
+@media (max-width: 1100px) {
+  .clock { display: none; }
+  .hdr-title { flex-basis: 100%; }
+}
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding: 10px 12px 40px; gap: 10px; }
+  .side { flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 2px; }
+  .side-btn { flex: none; padding: 8px 14px; border-color: var(--border); background: var(--bg-panel); }
+  .hdr { padding: 6px 12px; gap: 8px; }
+  .hdr-links { display: none; }
+  .txbar { padding: 7px 12px; }
+}
+@media (max-width: 520px) {
+  .btn-emergency span { display: none; }
+  .btn-emergency { padding: 5px 10px; }
+  .chip { font-size: 11.5px; padding: 2px 9px; }
+  .chip-state { display: none; }
+  .hdr-right { gap: 6px; }
+}

@@ -1,0 +1,92 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--bg); color: var(--text-1);
+  font: 13px/1.5 var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-weight: 700; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+.muted { color: var(--text-3); }
+.mono { font-family: var(--font-mono); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Nut ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border-md);
+  background: var(--bg-input); color: var(--text-1); transition: border-color .12s, background .12s;
+  min-height: 34px;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-hover); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-sm { padding: 5px 11px; font-size: 12.5px; min-height: 30px; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--text-inverse); font-weight: 600; }
+.btn-primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+.btn-danger { background: var(--accent-red); border-color: var(--accent-red); color: #fff; font-weight: 700; }
+.btn-danger:hover:not(:disabled) { background: var(--accent-red); filter: brightness(1.08); border-color: var(--accent-red); }
+.btn-off { border-color: var(--accent-red); color: var(--accent-red); }
+.btn-off:hover:not(:disabled) { background: color-mix(in srgb, var(--accent-red) 12%, transparent); border-color: var(--accent-red); }
+.btn-active { border-color: var(--accent-red); background: color-mix(in srgb, var(--accent-red) 16%, transparent); color: var(--accent-red); font-weight: 700; }
+.btn-active-off { background: color-mix(in srgb, var(--accent-green) 14%, transparent); border-color: var(--accent-green); color: var(--accent-green); font-weight: 700; }
+
+/* ── Form ── */
+input, select {
+  font: inherit; color: var(--text-1); background: var(--bg-input);
+  border: 1px solid var(--border-md); border-radius: 8px; padding: 6px 10px; min-width: 0; min-height: 34px;
+}
+input::placeholder { color: var(--text-4); }
+input.num { width: 110px; }
+label { color: var(--text-2); }
+
+/* ── Chip, huy hieu ── */
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--text-4); display: inline-block; flex: none; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 3px 11px; border: 1px solid var(--border-md); border-radius: 999px; background: var(--bg-input); font-size: 12px; white-space: nowrap; }
+.chip-ok .dot { background: var(--accent-green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-green) 25%, transparent); }
+.chip-bad { border-color: color-mix(in srgb, var(--accent-red) 55%, var(--border-md)); }
+.chip-bad .dot { background: var(--accent-red); animation: blink 1.2s infinite; }
+.badge {
+  display: inline-block; min-width: 56px; text-align: center; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; border: 1px solid var(--border-md);
+}
+.badge-off { color: var(--text-3); }
+.badge-unk { color: var(--text-3); border-style: dashed; }
+.badge-on { color: var(--accent-amber); border-color: var(--accent-amber); background: color-mix(in srgb, var(--accent-amber) 16%, transparent); }
+.badge-on-power { color: var(--accent-red); border-color: var(--accent-red); background: color-mix(in srgb, var(--accent-red) 14%, transparent); }
+.badge-stale { opacity: .5; }
+.role-badge { padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--accent-soft-bg); color: var(--accent); }
+.role-admin { background: color-mix(in srgb, var(--accent-red) 14%, transparent); color: var(--accent-red); }
+.role-operator { background: color-mix(in srgb, var(--accent-amber) 16%, transparent); color: var(--accent-amber); }
+
+@keyframes blink { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* ── Toast ── */
+.toaster { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: grid; gap: 8px; width: min(380px, calc(100vw - 32px)); }
+.toast {
+  display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 10px; cursor: pointer;
+  background: var(--bg-elevated); border: 1px solid var(--border-md); box-shadow: var(--shadow-md);
+}
+.toast-ico { font-weight: 800; }
+.toast-success { border-color: var(--accent-green); } .toast-success .toast-ico { color: var(--accent-green); }
+.toast-error { border-color: var(--accent-red); } .toast-error .toast-ico { color: var(--accent-red); }
+
+/* ── Hop thoai ── */
+.overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: var(--scrim); backdrop-filter: blur(3px); }
+.dialog { background: var(--bg-panel); border: 1px solid var(--border-md); border-radius: 14px; padding: 20px 22px; width: min(460px, 100%); box-shadow: var(--shadow-md); }
+.dialog h2 { font-size: 16px; margin-bottom: 10px; }
+.dialog-danger { border-color: var(--accent-red); box-shadow: 0 0 0 1px var(--accent-red), var(--shadow-md); }
+.dialog-danger h2 { color: var(--accent-red); }
+.dialog-line { margin-bottom: 8px; color: var(--text-2); }
+.dialog-warn { margin: 12px 0 4px; padding: 8px 12px; border-radius: 8px; font-weight: 600; background: color-mix(in srgb, var(--accent-red) 12%, transparent); color: var(--accent-red); }
+.dialog-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+
+/* ── Dang nhap / man hinh cho ── */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login-box { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 26px; width: min(380px, 100%); display: grid; gap: 14px; box-shadow: var(--shadow-sm); }
+.login-brand { display: flex; align-items: center; gap: 10px; color: var(--accent); }
+.login-brand h1 { font-size: 16px; color: var(--text-1); }
+.login-box label { display: grid; gap: 4px; font-size: 12.5px; }
+.form-err { min-height: 18px; color: var(--accent-red); font-size: 12.5px; }

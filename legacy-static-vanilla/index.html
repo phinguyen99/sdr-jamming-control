@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gây nhiễu dải tần rộng</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="login" class="overlay hidden">
+  <form class="login-box" id="loginForm" autocomplete="on">
+    <h2>Đăng nhập</h2>
+    <p class="muted">Dùng tài khoản UAV-Tracker (đăng nhập chung).</p>
+    <label>Tài khoản<input name="username" autocomplete="username" required></label>
+    <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+    <div id="loginErr" class="err"></div>
+    <button class="btn primary" type="submit">Đăng nhập</button>
+  </form>
+</div>
+
+<header class="top">
+  <div class="title">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12v9M9 21h6"/><circle cx="12" cy="9" r="1.6"/><path d="M7.8 5.8a6 6 0 0 0 0 6.4M16.2 5.8a6 6 0 0 1 0 6.4M4.9 3.2a10 10 0 0 0 0 11.6M19.1 3.2a10 10 0 0 1 0 11.6"/></svg>
+    <h1>Gây nhiễu dải tần rộng</h1>
+  </div>
+  <div class="chips">
+    <span class="chip" id="chipGw"><i class="dot"></i><span>Gateway</span></span>
+    <span class="chip" id="chipSdr"><i class="dot"></i><span>Khối SDR</span></span>
+  </div>
+  <div class="user">
+    <span id="userName" class="muted"></span>
+    <button class="btn small" id="btnLogout" hidden>Đăng xuất</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <section class="card" id="cardGw">
+    <h2>Gateway STM32 <small class="muted" id="gwAddr"></small></h2>
+    <dl class="kv" id="gwKv"></dl>
+    <div class="row"><button class="btn small" id="btnRefresh">⟳ Đọc lại trạng thái</button></div>
+  </section>
+
+  <section class="card" id="cardGpio">
+    <h2>Chuyển mạch RF &amp; nguồn khuếch đại</h2>
+    <div class="gpio" id="gpioRows"></div>
+    <div class="row">
+      <button class="btn small" id="btnPaOff" data-ctl>Tắt cả 2 nguồn PA</button>
+      <button class="btn danger" id="btnEmergency" data-ctl>⏻ TẮT KHẨN CẤP</button>
+    </div>
+    <p class="muted note">Khi ngắt kết nối mạng/TCP hoặc mất link Ethernet, firmware tự kéo PA1 &amp; PA2 về mức thấp (tắt).
+      Mọi lệnh BẬT đều cần xác nhận và được ghi nhật ký.</p>
+  </section>
+
+  <section class="card wide" id="cardSdr">
+    <h2>Khối tạo nhiễu SDR <small class="muted" id="sdrAddr"></small></h2>
+    <div id="sdrStatus" class="kv"></div>
+    <div class="row" data-ctl>
+      <button class="btn" data-sw="1">Bật CH1+CH2</button>
+      <button class="btn" data-sw="2">Bật CH1</button>
+      <button class="btn" data-sw="3">Bật CH2</button>
+      <button class="btn off" data-sw="0">Tắt</button>
+    </div>
+    <details class="adv" data-ctl>
+      <summary>Cấu hình nâng cao</summary>
+      <div class="ctl-row">
+        <label>Mã sóng</label>
+        <select id="codeCh"><option value="0">CH1</option><option value="1">CH2</option></select>
+        <select id="codeVal"></select>
+        <button class="btn small" id="btnCode">Áp dụng</button>
+      </div>
+      <div class="ctl-row">
+        <label>Tần số (MHz)</label>
+        <select id="freqCh"><option value="0">Cả 2 kênh</option><option value="1">Chỉ CH1</option><option value="2">Chỉ CH2</option></select>
+        <input id="freq1" type="number" step="0.001" placeholder="CH1 MHz">
+        <input id="freq2" type="number" step="0.001" placeholder="CH2 MHz">
+        <button class="btn small" id="btnFreq">Áp dụng</button>
+      </div>
+      <div class="muted hint" id="freqHint"></div>
+      <div class="ctl-row">
+        <label>Gain (1–35)</label>
+        <select id="gainCh"><option value="0">Cả 2 kênh</option><option value="1">Chỉ CH1</option><option value="2">Chỉ CH2</option></select>
+        <input id="gain1" type="number" min="1" max="35" placeholder="CH1">
+        <input id="gain2" type="number" min="1" max="35" placeholder="CH2">
+        <button class="btn small" id="btnGain">Áp dụng</button>
+      </div>
+      <div class="ctl-row"><label></label><button class="btn small" id="btnVersion">Đọc phiên bản khối SDR</button><span id="verOut" class="muted"></span></div>
+    </details>
+    <div id="sdrResult" class="result hidden"></div>
+  </section>
+
+  <section class="card" id="cardCfg">
+    <h2>Cấu hình kết nối</h2>
+    <form id="cfgForm" class="form">
+      <label>IP board STM32<input name="board_host" required></label>
+      <label>Cổng TCP<input name="board_port" type="number" min="1" max="65535" required></label>
+      <label>Địa chỉ khối SDR (module)<input name="module_num" type="number" min="0" max="255" required></label>
+      <label>Chu kỳ đọc GPIO (s)<input name="poll_interval_s" type="number" step="0.5" min="0.5" required></label>
+      <label>Chu kỳ đọc trạng thái SDR (s)<input name="sdr_poll_interval_s" type="number" step="1" min="1" required></label>
+      <label>UAV-Tracker (đăng nhập chung)<input name="tracker_url" required></label>
+      <div class="row"><button class="btn primary" id="btnCfgSave" type="submit">Lưu cấu hình</button><span class="muted" id="cfgMsg"></span></div>
+    </form>
+  </section>
+
+  <section class="card wide">
+    <div class="tabs">
+      <button class="tab active" data-tab="comm">Nhật ký giao tiếp</button>
+      <button class="tab" data-tab="cmd">Nhật ký điều khiển</button>
+    </div>
+    <div id="logBox" class="logbox"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+.sdr-rs422-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.sdr-rs422-panel::-webkit-scrollbar { width: 4px; }
+.sdr-rs422-panel::-webkit-scrollbar-thumb { background: var(--accent-hover-bg); border-radius: 2px; }
+
+.sdr-rs422-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sdr-rs422-header h2 {
+  color: var(--text-1);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.add-btn {
+  background: var(--accent-soft-bg);
+  border: 1px solid rgba(37,99,235,0.25);
+  border-radius: 8px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 7px 14px;
+  transition: all 0.2s;
+}
+
+.add-btn:hover {
+  background: #93c5fd;
+}
+
+.sdr-rs422-form {
+  background: var(--bg-input);
+  border: 1px solid var(--border-soft-md);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.form-group input,
+.sdr-control-row input,
+.sdr-control-row select {
+  background: var(--bg);
+  border: 1px solid var(--border-soft-md);
+  border-radius: 7px;
+  color: var(--text-1);
+  font-size: 13px;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.sdr-control-row input:focus,
+.sdr-control-row select:focus {
+  border-color: var(--accent-glow);
+}
+
+.save-btn {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: var(--text-inverse);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 18px;
+  transition: all 0.2s;
+}
+
+.save-btn:hover {
+  background: #1d4ed8;
+}
+
+.sdr-rs422-empty {
+  color: var(--text-4);
+  font-size: 13px;
+  padding: 30px;
+  text-align: center;
+}
+
+.sdr-module-card {
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.sdr-module-card:hover {
+  border-color: var(--border-soft-md);
+}
+
+.sdr-module-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sdr-module-name {
+  color: var(--text-1);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.sdr-module-sub {
+  color: var(--text-4);
+  font-size: 11px;
+  flex: 1;
+  font-family: 'Courier New', monospace;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot.online {
+  background: var(--status-green);
+  box-shadow: 0 0 5px rgba(82,196,26,0.5);
+}
+
+.dot.offline {
+  background: var(--text-4);
+}
+
+.icon-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 5px 8px;
+  transition: all 0.2s;
+}
+
+.icon-btn:hover {
+  background: var(--accent-light);
+  border-color: rgba(37,99,235,0.25);
+  color: var(--text-2);
+}
+
+.icon-btn.danger:hover {
+  background: var(--status-red-bg);
+  border-color: rgba(255,77,79,0.3);
+  color: var(--status-red);
+}
+
+.sdr-module-status {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--text-3);
+  flex-wrap: wrap;
+}
+
+.sdr-module-status .alarm {
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.sdr-module-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sdr-module-actions button {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sdr-module-actions button:hover {
+  background: #1d4ed8;
+}
+
+.sdr-module-actions .off-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.sdr-module-actions .off-btn:hover {
+  background: var(--border);
+}
+
+.sdr-module-advanced {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.sdr-module-advanced summary {
+  cursor: pointer;
+  color: var(--text-3);
+  font-size: 12px;
+  user-select: none;
+}
+
+.sdr-apply-all-row {
+  margin-top: 8px;
+}
+
+.sdr-apply-all-btn {
+  background: var(--accent-soft-bg);
+  border: 1px solid rgba(37,99,235,0.3);
+  border-radius: 7px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 14px;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.sdr-apply-all-btn:hover:not(:disabled) {
+  background: #93c5fd;
+}
+
+.sdr-apply-all-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sdr-control-row button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sdr-control-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.sdr-control-row label {
+  width: 90px;
+  font-size: 12px;
+  color: var(--text-3);
+  flex-shrink: 0;
+}
+
+.sdr-control-row select,
+.sdr-control-row input {
+  flex: 1;
+  min-width: 90px;
+}
+
+.sdr-control-row button {
+  background: var(--accent);
+  color: var(--text-inverse);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.sdr-control-row button:hover {
+  background: #1d4ed8;
+}
+
+.sdr-result-banner {
+  align-items: center;
+  background: rgba(82,196,26,0.1);
+  border: 1px solid rgba(82,196,26,0.25);
+  border-radius: 8px;
+  color: var(--status-green);
+  display: flex;
+  font-size: 12px;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.sdr-result-banner.fail {
+  background: var(--status-red-bg);
+  border-color: rgba(255,77,79,0.3);
+  color: var(--status-red);
+}
+
+.sdr-result-ts {
+  color: var(--text-4);
+  margin-left: auto;
+}
+
+.sdr-control-hint {
+  color: var(--text-4);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.sdr-comm-log {
+  margin-top: 8px;
+}
+
+.sdr-comm-log-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sdr-comm-log-toolbar span {
+  color: var(--text-4);
+  font-size: 11px;
+}
+
+.sdr-comm-log-toolbar button {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-3);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 4px 8px;
+  transition: all 0.2s;
+}
+
+.sdr-comm-log-toolbar button:hover {
+  background: var(--accent-light);
+  color: var(--text-2);
+}
+
+.sdr-comm-log-empty {
+  color: var(--text-4);
+  font-size: 12px;
+  padding: 10px 0;
+}
+
+.sdr-comm-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.sdr-comm-log-entry {
+  background: var(--bg);
+  border: 1px solid var(--border-soft-md);
+  border-left: 3px solid var(--status-green);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+}
+
+.sdr-comm-log-entry.fail {
+  border-left-color: var(--status-red);
+}
+
+.sdr-comm-log-ts {
+  color: var(--text-4);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.sdr-comm-log-badge {
+  background: var(--status-red-bg);
+  border-radius: 4px;
+  color: var(--status-red);
+  font-family: var(--font-ui, inherit);
+  font-size: 10px;
+  padding: 1px 5px;
+}
+
+.sdr-comm-log-frame {
+  color: var(--text-2);
+  word-break: break-all;
+}
+
+.sdr-comm-log-frame .dir {
+  color: var(--text-4);
+  display: inline-block;
+  width: 22px;
+}
+
+.sdr-comm-log-error {
+  color: var(--status-red);
+  font-family: var(--font-ui, inherit);
+  margin-top: 2px;
+}
+
+/* ── Dark theme overrides ── */
+/* #93c5fd / #1d4ed8 are fixed light-theme-accent-derived shades (hover states
+   of the blue #2563eb accent) with no dark-token equivalent — left literal
+   above to preserve light mode exactly; swapped here to shades of the dark
+   theme's sky-blue accent (#38bdf8) so hover feedback stays visible/on-brand
+   instead of showing a mismatched light theme blue. */
+:root[data-theme="dark"] .add-btn:hover {
+  background: var(--accent-hover-bg);
+}
+:root[data-theme="dark"] .save-btn:hover,
+:root[data-theme="dark"] .sdr-module-actions button:hover,
+:root[data-theme="dark"] .sdr-control-row button:hover {
+  background: #0ea5e9;
+}
+
+.sdr-rs422-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sdr-rs422-title-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
